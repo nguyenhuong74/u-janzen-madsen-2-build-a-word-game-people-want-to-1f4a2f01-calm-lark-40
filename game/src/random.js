@@ -1,0 +1,18 @@
+// A small seeded random generator (mulberry32) so a ?seed=N run of the game always deals
+// the same letters, and screenshots are reproducible.
+
+export function createRandom(seed) {
+  let state = seed >>> 0;
+  return function next() {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Pick one element of `bag` using `rand`. */
+export function pick(rand, bag) {
+  return bag[Math.floor(rand() * bag.length)];
+}
